@@ -3902,6 +3902,12 @@ var po={},fo={};var go,vo=function(){function t(t,e,n){var i=this;this._sleepAft
     if (pr) {
       h += '<div class="opv2-card opv2-headline-card">';
       h += '<div class="opv2-headline">' + esc(pr.headline || '') + '</div>';
+      if (pr.overview) {
+        h += '<div class="opv2-ov-judgment"><b>综合判断：</b>' + esc(pr.overview.judgment || '—') + '</div>';
+        h += '<div class="opv2-ov-kv"><b>主要支撑：</b>' + esc(pr.overview.main_support || '—') + '</div>';
+        h += '<div class="opv2-ov-kv"><b>主要压力：</b>' + esc(pr.overview.main_pressure || '—') + '</div>';
+        h += '<div class="opv2-ov-kv"><b>反向证据：</b>' + esc(pr.overview.counter_evidence || '—') + '</div>';
+      }
       if (op.variety === '动力煤' || op.scoring_applicable === false) h += '<div class="opv2-scoreline">独立研究框架：不建立正式评分（不以 0 分代替）</div>';
       else h += '<div class="opv2-scoreline">基本面状态：<b>' + esc(stateText(op)) + '</b> ｜ 边际变化：<b>' + esc(deltaText(op)) + '</b></div>';
       h += '<div class="opv2-meta-block">数据截至 ' + esc(op.data_as_of || '—') + ' · 观点更新 ' + esc(String(op.generated_at || '').slice(0, 10) || '—') + ' · 观点状态 ' + esc(STATE_CN[op.state] || op.state) + ' · 人工确认 ' + (op.human_confirmation_pending ? '待人工确认' : '已完成') + ' · 详细技术依据见下方展开区</div>';
@@ -4003,7 +4009,14 @@ var po={},fo={};var go,vo=function(){function t(t,e,n){var i=this;this._sleepAft
     if (cp) {
       h += '<div class="opv2-card opv2-headline-card"><div class="opv2-headline">' + esc(cp.headline || '') + '</div>';
       h += '<div class="opv2-meta-block">数据截至 ' + esc(PAGE.data_as_of || '—') + ' · 观点更新 ' + esc(String(PAGE.opinion_generated_at || '').slice(0, 10) || '—') + ' · 观点状态 ' + esc(STATE_CN[ch.state] || ch.state) + ' · 人工确认 ' + (ch.review_status === 'ai_reviewed' ? '待人工确认' : '已完成') + ' · 详细产业传导依据见下方展开区</div></div>';
-      h += '<div class="opv2-card"><div class="opv2-report-h">第一部分 · 本期核心观点</div>' + paragraphs(cp.overall_judgment) + '</div>';
+      h += '<div class="opv2-card"><div class="opv2-report-h">第一部分 · 本期核心观点</div>';
+      if (cp.overview) {
+        h += '<div class="opv2-ov-judgment"><b>综合判断：</b>' + esc(cp.overview.judgment || '—') + '</div>';
+        h += '<div class="opv2-ov-kv"><b>主要支撑：</b>' + esc(cp.overview.main_support || '—') + '</div>';
+        h += '<div class="opv2-ov-kv"><b>主要压力：</b>' + esc(cp.overview.main_pressure || '—') + '</div>';
+        h += '<div class="opv2-ov-kv"><b>反向证据：</b>' + esc(cp.overview.counter_evidence || '—') + '</div>';
+      }
+      h += paragraphs(cp.overall_judgment) + '</div>';
       h += '<div class="opv2-card"><div class="opv2-report-h">第二部分 · 本期产业链主线：一条链看五个品种（动力煤独立观察）</div>' + (cp.sections || []).map(function (b) { return reportBlock(b); }).join('') + '</div>';
       if (cp.divergence) h += '<div class="opv2-card"><div class="opv2-report-h">第三部分 · 各品种分化</div>' + reportBlock(cp.divergence) + '</div>';
       if (cp.market_pricing) {
